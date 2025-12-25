@@ -1,0 +1,46 @@
+@theme inline {
+	/* 
+       Escala manual opcional para marketing.
+       NÃO É NECESSÁRIA PARA O SISTEMA DE PRODUTO.
+       Gerada automaticamente a partir das cores base.
+    */
+	/* Brand Scale */
+	--brand-50: oklch(from var(--color-brand) 0.97 calc(c * 0.15) h);
+	--brand-100: oklch(from var(--color-brand) 0.94 calc(c * 0.25) h);
+	--brand-200: oklch(from var(--color-brand) 0.89 calc(c * 0.4) h);
+	--brand-300: oklch(from var(--color-brand) 0.81 calc(c * 0.6) h);
+	--brand-400: oklch(from var(--color-brand) 0.68 calc(c * 0.85) h);
+	--brand-500: var(--color-brand);
+	--brand-600: oklch(from var(--color-brand) calc(l - 0.08) calc(c * 1.05) h);
+	--brand-700: oklch(from var(--color-brand) calc(l - 0.13) c h);
+	--brand-800: oklch(from var(--color-brand) calc(l - 0.2) calc(c * 0.85) h);
+	--brand-900: oklch(from var(--color-brand) calc(l - 0.28) calc(c * 0.65) h);
+	--brand-950: oklch(from var(--color-brand) calc(l - 0.38) calc(c * 0.45) h);
+
+	/* Neutral Scale */
+	--neutral-50: oklch(from var(--color-neutral) 0.98 0 h);
+	--neutral-100: oklch(from var(--color-neutral) 0.96 0 h);
+	--neutral-200: oklch(from var(--color-neutral) 0.92 0 h);
+	--neutral-300: oklch(from var(--color-neutral) 0.86 0 h);
+	--neutral-400: oklch(from var(--color-neutral) 0.75 0 h);
+	--neutral-500: oklch(from var(--color-neutral) 0.62 0 h);
+	--neutral-600: oklch(from var(--color-neutral) 0.5 0 h);
+	--neutral-700: oklch(from var(--color-neutral) 0.4 0 h);
+	--neutral-800: oklch(from var(--color-neutral) 0.32 0 h);
+	--neutral-900: oklch(from var(--color-neutral) 0.24 0 h);
+	--neutral-950: oklch(from var(--color-neutral) 0.15 0 h);
+
+	/* Danger Scale */
+	--danger-500: var(--color-danger);
+	--danger-100: oklch(from var(--color-danger) 0.95 c h);
+	--danger-900: oklch(from var(--color-danger) 0.25 c h);
+
+	/* Warning Scale */
+	--warning-500: var(--color-warning);
+
+	/* Success Scale */
+	--success-500: var(--color-success);
+
+	/* Info Scale */
+	--info-500: var(--color-info);
+}

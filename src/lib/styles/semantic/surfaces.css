@@ -1,0 +1,547 @@
+@layer semantic {
+	:root {
+		/* 0 = Standard (Dark Text), 1 = Inverse (Light Text) */
+		--context-is-inverse: 0;
+	}
+
+	.surface-accent {
+		--local-surface-l: var(--surface-base-lightness-accent);
+		--local-surface-l-dark: var(--surface-base-lightness-accent-dark);
+
+		--semantic-bg: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-lightness-accent)
+					calc(c * var(--intent-chroma-bg) * var(--surface-modifier-chroma-accent)) h
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-lightness-accent-dark)
+					calc(c * var(--intent-chroma-bg) * var(--surface-modifier-chroma-accent-dark)) h
+			)
+		);
+		--semantic-bg-hover: oklch(
+			from var(--semantic-bg)
+				min(
+					calc(l + var(--surface-modifier-lightness-hover)),
+					var(--surface-base-limit-lightness-max)
+				)
+				c calc(h + calc(var(--intent-hue-shift) * var(--surface-modifier-hue-shift-weak)))
+		);
+		--semantic-bg-active: oklch(
+			from var(--semantic-bg)
+				min(
+					calc(l + var(--surface-modifier-lightness-active)),
+					var(--surface-base-limit-lightness-max)
+				)
+				c calc(h + calc(var(--intent-hue-shift) * var(--surface-modifier-hue-shift-weak)))
+		);
+
+		--semantic-fg-fluent: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-fluent-inverse)
+					calc(var(--surface-modifier-text-chroma-fluent-inverse) * var(--intent-chroma-fg)) h
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-fluent-inverse)
+					calc(var(--surface-modifier-text-chroma-fluent-inverse) * var(--intent-chroma-fg)) h
+			)
+		);
+		--semantic-fg-content: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-content-inverse)
+					calc(var(--surface-modifier-text-chroma-content-inverse) * var(--intent-chroma-fg)) h /
+					var(--surface-modifier-text-alpha-content)
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-content-inverse)
+					calc(var(--surface-modifier-text-chroma-content-inverse) * var(--intent-chroma-fg)) h /
+					var(--surface-modifier-text-alpha-content)
+			)
+		);
+		--semantic-fg-spot: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-spot-inverse)
+					calc(var(--surface-modifier-text-chroma-spot-inverse) * var(--intent-chroma-fg)) h /
+					var(--surface-modifier-text-alpha-spot)
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-spot-inverse)
+					calc(var(--surface-modifier-text-chroma-spot-inverse) * var(--intent-chroma-fg)) h /
+					var(--surface-modifier-text-alpha-spot)
+			)
+		);
+	}
+
+	/* Superfície Sutil (Botões secundários, cards) */
+	.surface-subtle {
+		--local-surface-l: var(--surface-base-lightness-subtle);
+		--local-surface-l-dark: var(--surface-base-lightness-subtle-dark);
+
+		--semantic-bg: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-lightness-subtle)
+					calc(c * var(--intent-chroma-bg) * var(--surface-modifier-chroma-subtle))
+					calc(h + calc(var(--intent-hue-shift) * var(--surface-modifier-hue-shift-weakest))) /
+					var(--surface-modifier-alpha-subtle)
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-lightness-subtle-dark)
+					calc(c * var(--intent-chroma-bg) * var(--surface-modifier-chroma-subtle-dark))
+					calc(h + calc(var(--intent-hue-shift) * var(--surface-modifier-hue-shift-weakest))) /
+					var(--surface-modifier-alpha-subtle-dark)
+			)
+		);
+		--semantic-bg-hover: light-dark(
+			oklch(
+				from var(--semantic-bg)
+					max(
+						calc(l - var(--surface-modifier-lightness-hover)),
+						var(--surface-base-limit-lightness-min)
+					)
+					c calc(h + calc(var(--intent-hue-shift) * var(--surface-modifier-hue-shift-weak)))
+			),
+			oklch(
+				from var(--semantic-bg)
+					min(
+						calc(l + var(--surface-modifier-lightness-hover)),
+						var(--surface-base-limit-lightness-max)
+					)
+					c calc(h + calc(var(--intent-hue-shift) * var(--surface-modifier-hue-shift-weak)))
+			)
+		);
+		--semantic-bg-active: light-dark(
+			oklch(
+				from var(--semantic-bg)
+					max(
+						calc(l - var(--surface-modifier-lightness-active)),
+						var(--surface-base-limit-lightness-min)
+					)
+					c calc(h + calc(var(--intent-hue-shift) * var(--surface-modifier-hue-shift-weak)))
+			),
+			oklch(
+				from var(--semantic-bg)
+					min(
+						calc(l + var(--surface-modifier-lightness-active)),
+						var(--surface-base-limit-lightness-max)
+					)
+					c calc(h + calc(var(--intent-hue-shift) * var(--surface-modifier-hue-shift-weak)))
+			)
+		);
+
+		--semantic-fg-fluent: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-fluent)
+					calc(var(--surface-modifier-text-chroma-fluent) * var(--intent-chroma-fg)) h
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-fluent-inverse)
+					calc(var(--surface-modifier-text-chroma-fluent-inverse) * var(--intent-chroma-fg)) h
+			)
+		);
+		--semantic-fg-content: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-content)
+					calc(var(--surface-modifier-text-chroma-content) * var(--intent-chroma-fg)) h /
+					var(--surface-modifier-text-alpha-content)
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-content-inverse)
+					calc(var(--surface-modifier-text-chroma-content-inverse) * var(--intent-chroma-fg)) h /
+					var(--surface-modifier-text-alpha-content)
+			)
+		);
+		--semantic-fg-spot: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-spot)
+					calc(var(--surface-modifier-text-chroma-spot) * var(--intent-chroma-fg)) h /
+					var(--surface-modifier-text-alpha-spot)
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-spot-inverse)
+					calc(var(--surface-modifier-text-chroma-spot-inverse) * var(--intent-chroma-fg)) h /
+					var(--surface-modifier-text-alpha-spot)
+			)
+		);
+	}
+
+	/* Superfície Fantasma (Botões terciários) */
+	.surface-ghost {
+		--semantic-bg: transparent;
+		--semantic-ghost-base: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-lightness-ghost)
+					calc(c * var(--surface-modifier-chroma-ghost) * var(--intent-chroma-bg))
+					calc(h + (var(--intent-hue-shift)))
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-lightness-ghost-dark)
+					calc(c * var(--surface-modifier-chroma-ghost-dark) * var(--intent-chroma-bg))
+					calc(h + calc(var(--intent-hue-shift)))
+			)
+		);
+
+		--semantic-bg-hover: light-dark(
+			color-mix(
+				in oklch,
+				var(--semantic-ghost-base),
+				transparent calc(100% - (var(--surface-modifier-alpha-ghost-hover) * 100%))
+			),
+			color-mix(
+				in oklch,
+				var(--semantic-ghost-base),
+				transparent calc(100% - (var(--surface-modifier-alpha-ghost-hover) * 100%))
+			)
+		);
+		--semantic-bg-active: light-dark(
+			color-mix(
+				in oklch,
+				var(--semantic-ghost-base),
+				transparent calc(100% - (var(--surface-modifier-alpha-ghost-active) * 100%))
+			),
+			color-mix(
+				in oklch,
+				var(--semantic-ghost-base),
+				transparent calc(100% - (var(--surface-modifier-alpha-ghost-active) * 100%))
+			)
+		);
+
+		--semantic-fg-fluent: light-dark(
+			oklch(
+				from var(--intent-base)
+					calc(
+						var(--surface-base-text-lightness-fluent) +
+							(
+								var(--surface-base-text-lightness-fluent-inverse) -
+									var(--surface-base-text-lightness-fluent)
+							) *
+							var(--context-is-inverse)
+					)
+					calc(var(--surface-modifier-text-chroma-ghost) * var(--intent-chroma-fg)) h
+			),
+			oklch(
+				from var(--intent-base)
+					calc(
+						var(--surface-base-text-lightness-fluent) +
+							(
+								var(--surface-base-text-lightness-fluent-inverse) -
+									var(--surface-base-text-lightness-fluent)
+							) *
+							var(--context-is-inverse)
+					)
+					calc(var(--surface-modifier-text-chroma-ghost) * var(--intent-chroma-fg)) h
+			)
+		);
+		--semantic-fg-content: light-dark(
+			oklch(
+				from var(--intent-base)
+					calc(
+						var(--surface-base-text-lightness-content) +
+							(
+								var(--surface-base-text-lightness-content-inverse) -
+									var(--surface-base-text-lightness-content)
+							) *
+							var(--context-is-inverse)
+					)
+					calc(var(--surface-modifier-text-chroma-ghost-content) * var(--intent-chroma-fg)) h
+			),
+			oklch(
+				from var(--intent-base)
+					calc(
+						var(--surface-base-text-lightness-content) +
+							(
+								var(--surface-base-text-lightness-content-inverse) -
+									var(--surface-base-text-lightness-content)
+							) *
+							var(--context-is-inverse)
+					)
+					calc(var(--surface-modifier-text-chroma-ghost-content-inverse) * var(--intent-chroma-fg))
+					h
+			)
+		);
+		--semantic-fg-spot: light-dark(
+			oklch(
+				from var(--intent-base)
+					calc(
+						var(--surface-base-text-lightness-spot) +
+							(
+								var(--surface-base-text-lightness-spot-inverse) -
+									var(--surface-base-text-lightness-spot)
+							) *
+							var(--context-is-inverse)
+					)
+					calc(var(--surface-modifier-text-chroma-ghost-spot) * var(--intent-chroma-fg)) h /
+					var(--surface-modifier-text-alpha-spot)
+			),
+			oklch(
+				from var(--intent-base)
+					calc(
+						var(--surface-base-text-lightness-spot) +
+							(
+								var(--surface-base-text-lightness-spot-inverse) -
+									var(--surface-base-text-lightness-spot)
+							) *
+							var(--context-is-inverse)
+					)
+					calc(var(--surface-modifier-text-chroma-ghost-spot-inverse) * var(--intent-chroma-fg)) h /
+					var(--surface-modifier-text-alpha-spot)
+			)
+		);
+	}
+
+	/* Superfícies de APP (Neutros) */
+	.surface-app,
+	body {
+		font-family: var(--font-body);
+		--local-surface-l: var(--surface-base-lightness-app);
+		--local-surface-l-dark: var(--surface-base-lightness-app-dark);
+
+		--semantic-bg: light-dark(
+			oklch(
+				from var(--color-neutral) var(--surface-base-lightness-app)
+					calc(c * var(--intent-modifier-chroma-bg-neutral) * var(--tint-level-high))
+					calc(h + (var(--intent-hue-shift) * var(--surface-modifier-hue-shift-weakest)))
+			),
+			oklch(
+				from var(--color-neutral) var(--surface-base-lightness-app-dark)
+					calc(c * var(--intent-modifier-chroma-bg-neutral) * var(--tint-level-high-dark))
+					calc(h + (var(--intent-hue-shift) * var(--surface-modifier-hue-shift-weakest)))
+			)
+		);
+	}
+
+	.surface-sunken {
+		--local-surface-l: var(--surface-base-lightness-sunken);
+		--local-surface-l-dark: var(--surface-base-lightness-sunken-dark);
+
+		--semantic-bg: light-dark(
+			oklch(
+				from var(--color-neutral) var(--surface-base-lightness-sunken)
+					calc(c * var(--tint-level-mid) * var(--intent-modifier-chroma-bg-neutral))
+					calc(h + (var(--intent-hue-shift)))
+			),
+			oklch(
+				from var(--color-neutral) var(--surface-base-lightness-sunken-dark)
+					calc(c * var(--tint-level-mid-dark) * var(--intent-modifier-chroma-bg-neutral))
+					calc(h + (var(--intent-hue-shift)))
+			)
+		);
+	}
+
+	.surface-base {
+		--local-surface-l: var(--surface-base-lightness-base);
+		--local-surface-l-dark: var(--surface-base-lightness-base-dark);
+
+		--semantic-bg: light-dark(
+			oklch(
+				from var(--color-neutral) var(--surface-base-lightness-base)
+					calc(c * var(--tint-level-low) * var(--intent-modifier-chroma-bg-neutral))
+					calc(h + (var(--intent-hue-shift)))
+			),
+			oklch(
+				from var(--color-neutral) var(--surface-base-lightness-base-dark)
+					calc(c * var(--tint-level-low-dark) * var(--intent-modifier-chroma-bg-neutral))
+					calc(h + (var(--intent-hue-shift)))
+			)
+		);
+	}
+
+	.surface-elevated {
+		--local-surface-l: var(--surface-base-lightness-elevated);
+		--local-surface-l-dark: var(--surface-base-lightness-elevated-dark);
+
+		--semantic-bg: light-dark(
+			oklch(
+				from var(--color-neutral) var(--surface-base-lightness-elevated)
+					calc(c * var(--intent-modifier-chroma-bg-neutral) * var(--tint-level-low)) h
+			),
+			oklch(
+				from var(--color-neutral) var(--surface-base-lightness-elevated-dark)
+					calc(c * var(--intent-modifier-chroma-bg-neutral) * var(--tint-level-low-dark)) h
+			)
+		);
+	}
+
+	.surface-app,
+	.surface-base,
+	.surface-elevated,
+	.surface-sunken {
+		--semantic-bg-hover: light-dark(
+			oklch(
+				from var(--semantic-bg)
+					max(
+						calc(l - var(--surface-modifier-lightness-hover)),
+						var(--surface-base-limit-lightness-min)
+					)
+					c h
+			),
+			oklch(
+				from var(--semantic-bg)
+					min(
+						calc(l + var(--surface-modifier-lightness-hover)),
+						var(--surface-base-limit-lightness-max)
+					)
+					c h
+			)
+		);
+		--semantic-bg-active: light-dark(
+			oklch(
+				from var(--semantic-bg)
+					max(
+						calc(l - var(--surface-modifier-lightness-active)),
+						var(--surface-base-limit-lightness-min)
+					)
+					c h
+			),
+			oklch(
+				from var(--semantic-bg)
+					min(
+						calc(l + var(--surface-modifier-lightness-active)),
+						var(--surface-base-limit-lightness-max)
+					)
+					c h
+			)
+		);
+	}
+
+	.surface-app,
+	.surface-base,
+	.surface-elevated,
+	.surface-sunken,
+	body {
+		--semantic-fg-fluent: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-body)
+					calc(c * var(--intent-chroma-fg) * var(--surface-modifier-text-chroma-body)) h
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-body-inverse)
+					calc(c * var(--intent-chroma-fg) * var(--surface-modifier-text-chroma-body)) h
+			)
+		);
+		--semantic-fg-content: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-body)
+					calc(c * var(--intent-chroma-fg) * var(--surface-modifier-text-chroma-body)) h /
+					var(--surface-modifier-text-alpha-content)
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-body-inverse)
+					calc(c * var(--intent-chroma-fg) * var(--surface-modifier-text-chroma-body)) h /
+					var(--surface-modifier-text-alpha-content)
+			)
+		);
+		--semantic-fg-spot: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-body)
+					calc(c * var(--intent-chroma-fg) * var(--surface-modifier-text-chroma-body)) h /
+					var(--surface-modifier-text-alpha-subtle-body)
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-text-lightness-spot-inverse)
+					calc(c * var(--intent-chroma-fg) * var(--surface-modifier-text-chroma-body)) h /
+					var(--surface-modifier-text-alpha-subtle-body)
+			)
+		);
+	}
+
+	.surface-accent,
+	.surface-subtle,
+	.surface-app,
+	.surface-base,
+	.surface-elevated,
+	.surface-sunken {
+		/* Shared logic for inverse context based on current surface lightness */
+		--context-is-inverse: light-dark(
+			clamp(0, (0.6 - var(--local-surface-l)) * 9999, 1),
+			clamp(0, (0.6 - var(--local-surface-l-dark)) * 9999, 1)
+		);
+
+		--semantic-border: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-border-lightness)
+					calc(var(--surface-modifier-border-chroma) * var(--intent-chroma-bg)) h
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-border-lightness-dark)
+					calc(var(--surface-modifier-border-chroma) * var(--intent-chroma-bg)) h
+			)
+		);
+
+		background-color: var(--semantic-bg);
+		color: var(--semantic-fg-fluent);
+		border-color: var(--semantic-border);
+	}
+
+	body {
+		font-family: var(--font-body);
+		font-size: var(--text-base);
+		/* Shared logic for inverse context based on current surface lightness */
+		--context-is-inverse: light-dark(
+			clamp(0, (0.6 - var(--local-surface-l)) * 9999, 1),
+			clamp(0, (0.6 - var(--local-surface-l-dark)) * 9999, 1)
+		);
+
+		--semantic-border: light-dark(
+			oklch(
+				from var(--intent-base) var(--surface-base-border-lightness)
+					calc(var(--surface-modifier-border-chroma) * var(--intent-chroma-bg)) h
+			),
+			oklch(
+				from var(--intent-base) var(--surface-base-border-lightness-dark)
+					calc(var(--surface-modifier-border-chroma) * var(--intent-chroma-bg)) h
+			)
+		);
+
+		background-color: var(--semantic-bg);
+		color: var(--semantic-fg-fluent);
+		border-color: var(--semantic-border);
+	}
+
+	.surface-ghost {
+		color: var(--semantic-fg-content);
+	}
+
+	.border-semantic {
+		border-color: var(--semantic-border);
+	}
+
+	.text-fluent {
+		color: var(--semantic-fg-fluent);
+	}
+	.text-content {
+		color: var(--semantic-fg-content);
+	}
+	.text-spot {
+		color: var(--semantic-fg-spot);
+	}
+	.text-intent {
+		color: light-dark(
+			oklch(
+				from var(--intent-base) 0.5 calc(var(--intent-chroma-fg) * var(--tint-text-intent)) h /
+					var(--surface-modifier-text-alpha-content)
+			),
+			oklch(
+				from var(--intent-base) 0.98 calc(var(--intent-chroma-fg) * var(--tint-text-intent)) h /
+					var(--surface-modifier-text-alpha-content)
+			)
+		);
+	}
+}
+
+@utility gradient-dots {
+	background-image: radial-gradient(
+		circle,
+		light-dark(
+				oklch(
+					from var(--intent-base) var(--surface-base-utility-dots-lightness)
+						calc(var(--surface-modifier-utility-dots-chroma) * var(--intent-chroma-bg)) h
+				),
+				oklch(
+					from var(--intent-base) var(--surface-base-utility-dots-lightness-dark)
+						calc(var(--surface-modifier-utility-dots-chroma) * var(--intent-chroma-bg)) h
+				)
+			)
+			var(--surface-base-utility-dots-size),
+		transparent var(--surface-base-utility-dots-blur)
+	);
+	background-size: var(--surface-base-utility-dots-spacing) var(--surface-base-utility-dots-spacing);
+}

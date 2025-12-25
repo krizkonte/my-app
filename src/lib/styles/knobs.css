@@ -1,0 +1,201 @@
+@theme inline {
+	--font-heading: sans-serif;
+	--font-body: sans-serif;
+	--font-mono: monospace;
+}
+
+:root {
+	/* Colors */
+	--color-default-luminance: 0.5;
+	--color-default-chroma: 0.1;
+
+	--color-neutral-hue: 240;
+	--color-brand-hue: 245;
+	--color-danger-hue: 10;
+	--color-warning-hue: 20;
+	--color-success-hue: 150;
+	--color-info-hue: 250;
+
+	--semantic-link-fg: light-dark(
+		oklch(from var(--color-brand) 0.6 0.2 h),
+		oklch(from var(--color-brand) 0.7 0.2 h)
+	);
+	--semantic-link-fg-hover: light-dark(
+		oklch(from var(--color-brand) 0.75 0.2 h / 0.8),
+		oklch(from var(--color-brand) 0.99 0.2 h / 0.8)
+	);
+
+	/* Shapes & Multipliers */
+	--corner-smoothing: 1;
+	--corner-shape: superellipse(var(--corner-smoothing));
+
+	/* Mesures */
+	--spacing-base: 0.25rem;
+	--radius-base: 0.25rem;
+	--text-base-size: 1rem;
+
+	/* Multipliers */
+	--shape-box-corner-multiplier: 2;
+	--shape-box-padding-multiplier: 4;
+	--shape-input-corner-multiplier: 1;
+	--shape-button-corner-multiplier: 2;
+
+	--shape-menu-corner-multiplier: 2.5;
+	--shape-menu-padding-multiplier: 1.5;
+
+	--shape-menu-item-corner-multiplier: 2;
+	--shape-menu-item-padding-multiplier: 1;
+
+	/* Box Derivations */
+	--shape-box-corner-md: calc(var(--radius-base) * var(--shape-box-corner-multiplier));
+	--shape-box-corner-lg: calc(var(--shape-box-corner-md) * 2);
+	--shape-box-corner-sm: calc(var(--shape-box-corner-md) * 0.5);
+	--shape-box-corner-shape: var(--corner-shape);
+
+	--shape-box-padding-md: calc(var(--spacing-base) * var(--shape-box-padding-multiplier));
+	--shape-box-padding-lg: clamp(
+		1rem,
+		calc(var(--shape-box-padding-md) * 1.5),
+		3rem
+	); /* Clamp para garantir que o padding não fique absurdamente grande ou pequeno em telas menores */
+	--shape-box-padding-sm: calc(var(--shape-box-padding-md) * 0.5);
+
+	/* Input Derivations */
+	--shape-input-corner-md: calc(var(--radius-base) * var(--shape-input-corner-multiplier));
+	--shape-input-corner-sm: calc(var(--shape-input-corner-md) * 0.5);
+	--shape-input-corner-shape: var(--corner-shape);
+
+	/* Menu & Item Derivations (Dedicated) */
+	--shape-menu-corner: calc(var(--radius-base) * var(--shape-menu-corner-multiplier));
+	--shape-menu-padding: calc(var(--spacing-base) * var(--shape-menu-padding-multiplier));
+	--shape-menu-corner-shape: var(--corner-shape);
+
+	--shape-menu-item-corner: calc(var(--radius-base) * var(--shape-menu-item-corner-multiplier));
+	--shape-menu-item-padding: calc(var(--spacing-base) * var(--shape-menu-item-padding-multiplier));
+	--shape-menu-item-corner-shape: var(--corner-shape);
+
+	/* Button Derivations */
+	--shape-button-corner-md: calc(var(--radius-base) * var(--shape-button-corner-multiplier));
+	--shape-button-corner-sm: calc(var(--shape-button-corner-md) * 0.75);
+	--shape-button-corner-lg: calc(var(--shape-button-corner-md) * 1.5);
+	--shape-button-font-weight: var(--font-weight-medium);
+	--shape-button-corner-shape: var(--corner-shape);
+
+	/* Shadows */
+	--shadow-color: light-dark(color-mix(in oklch, var(--intent-base) 35%, black), black);
+
+	/* Intents */
+
+	--intent-modifier-chroma-bg: 1;
+	--intent-modifier-chroma-fg: 1;
+	--intent-modifier-chroma-bg-neutral: 0.7;
+	--intent-modifier-chroma-fg-neutral: 0.3;
+
+	--intent-base-hue-shift: 0;
+	--intent-hue-shift: var(--color-shift-neutral, var(--intent-base-hue-shift));
+
+	--intent-base: var(--color-neutral);
+	--intent-chroma-fg: 0.5;
+	--intent-chroma-bg: 1;
+
+	/* Surfaces */
+	--surface-base-lightness-accent: 0.5;
+	--surface-base-lightness-subtle: 0.88;
+	--surface-base-lightness-ghost: 0.5;
+	--surface-base-lightness-app: 0.86;
+	--surface-base-lightness-sunken: 0.92;
+	--surface-base-lightness-base: 0.96;
+	--surface-base-lightness-elevated: 1;
+
+	--surface-base-lightness-accent-dark: 0.5;
+	--surface-base-lightness-subtle-dark: 0.25;
+	--surface-base-lightness-ghost-dark: 0.6;
+	--surface-base-lightness-app-dark: 0.08;
+	--surface-base-lightness-sunken-dark: 0.16;
+	--surface-base-lightness-base-dark: 0.18;
+	--surface-base-lightness-elevated-dark: 0.22;
+
+	--surface-modifier-lightness-hover: 0.08;
+	--surface-modifier-lightness-active: 0.14;
+
+	--surface-modifier-chroma-accent: 0.6;
+	--surface-modifier-chroma-subtle: 0.4;
+	--surface-modifier-chroma-ghost: 0.8; /* Adjusted for c * multiplier */
+	--surface-modifier-chroma-accent-dark: 0.8;
+	--surface-modifier-chroma-subtle-dark: 0.6;
+	--surface-modifier-chroma-ghost-dark: 0.8;
+
+	/* Tint Levels */
+	--tint-level-high: 0.25; /* App */
+	--tint-level-mid: 0.15; /* Sunken */
+	--tint-level-low: 0.05; /* Base/Elevated */
+	--tint-level-high-dark: 0.9;
+	--tint-level-mid-dark: 0.35;
+	--tint-level-low-dark: 0.25;
+
+	--surface-base-text-lightness-fluent: 0.2;
+	--surface-base-text-lightness-fluent-inverse: 0.98;
+	--surface-base-text-lightness-content: 0.2;
+	--surface-base-text-lightness-content-inverse: 0.9;
+	--surface-base-text-lightness-spot: 0.2;
+	--surface-base-text-lightness-spot-inverse: 0.8;
+	--surface-base-text-lightness-body: 0.3;
+	--surface-base-text-lightness-body-inverse: 0.98;
+
+	/* Tint Levels (Text Chroma) */
+	--tint-text-pure: 0.01;
+	--tint-text-spot: 0.05;
+	--tint-text-intent: 0.4;
+
+	--surface-modifier-text-chroma-fluent: 0.15;
+	--surface-modifier-text-chroma-fluent-inverse: var(--tint-text-pure);
+	--surface-modifier-text-chroma-content: var(--tint-text-spot);
+	--surface-modifier-text-chroma-content-inverse: var(--tint-text-pure);
+	--surface-modifier-text-chroma-spot: var(--tint-text-spot);
+	--surface-modifier-text-chroma-spot-inverse: var(--tint-text-pure);
+	--surface-modifier-text-chroma-body: 0.4;
+
+	--surface-modifier-text-alpha-content: 0.75;
+	--surface-modifier-text-alpha-spot: 0.65;
+	--surface-modifier-text-alpha-subtle-body: 0.6;
+
+	--surface-modifier-text-chroma-ghost: 0.03;
+	--surface-modifier-text-chroma-ghost-content: 0.3;
+	--surface-modifier-text-chroma-ghost-content-inverse: 0.1;
+	--surface-modifier-text-chroma-ghost-spot: 0.4;
+	--surface-modifier-text-chroma-ghost-spot-inverse: 0.1;
+
+	--surface-modifier-alpha-subtle: 0.6;
+	--surface-modifier-alpha-subtle-dark: 0.8;
+	--surface-modifier-alpha-ghost-hover: 0.15;
+	--surface-modifier-alpha-ghost-active: 0.25;
+
+	--surface-base-border-lightness: 0.84;
+	--surface-base-border-lightness-dark: 0.25;
+	--surface-modifier-border-chroma: 0.01;
+
+	--surface-base-limit-lightness-min: 0.05;
+	--surface-base-limit-lightness-max: 0.96;
+
+	--surface-modifier-hue-shift-weakest: 0.4;
+	--surface-modifier-hue-shift-weak: 0.6;
+
+	--surface-base-utility-dots-lightness: 0.9;
+	--surface-base-utility-dots-lightness-dark: 0.2;
+	--surface-base-utility-dots-size: 1px;
+	--surface-base-utility-dots-blur: 1.5px;
+	--surface-base-utility-dots-spacing: 10px;
+	--surface-modifier-utility-dots-chroma: 0.01;
+}
+
+@media (max-width: 768px) {
+	:root {
+		--text-base-size: 1.0625rem;
+	}
+}
+
+@media (max-width: 480px) {
+	:root {
+		--text-base-size: 1.125rem;
+	}
+}

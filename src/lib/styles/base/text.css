@@ -1,0 +1,106 @@
+@layer base {
+	/* --------------------------------------------------------------------------
+     HEADINGS - Estilos automáticos por tag semântica
+     Uso: <h1>Título</h1>, <h2>Seção</h2>, etc
+  -------------------------------------------------------------------------- */
+	h1 {
+		font-family: var(--font-heading);
+		font-size: var(--text-3xl);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--leading-tight);
+		letter-spacing: var(--tracking-tight);
+	}
+
+	h2 {
+		font-family: var(--font-heading);
+		font-size: var(--text-2xl);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--leading-tight);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	h3 {
+		font-family: var(--font-heading);
+		font-size: var(--text-xl);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--leading-snug);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	h4 {
+		font-family: var(--font-heading);
+		font-size: var(--text-lg);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--leading-normal);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	h5 {
+		font-family: var(--font-heading);
+		font-size: var(--text-base);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--leading-normal);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	h6 {
+		font-family: var(--font-heading);
+		font-size: var(--text-sm);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--leading-normal);
+		letter-spacing: var(--tracking-wide);
+		text-transform: uppercase;
+	}
+
+	/* --------------------------------------------------------------------------
+     BODY - Parágrafo padrão
+     Uso: <p>Texto de corpo</p>
+  -------------------------------------------------------------------------- */
+	p,
+	span {
+		font-family: var(--font-body);
+		font-size: inherit; /* Herda do body (--text-base-size) */
+		font-weight: var(--font-weight-regular);
+		line-height: var(--leading-relaxed);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	/* --------------------------------------------------------------------------
+     SMALL & CAPTION - Textos menores e legendas
+     Uso: <small>Texto menor</small>, <caption>Legenda</caption>
+  -------------------------------------------------------------------------- */
+	small {
+		font-family: var(--font-body);
+		font-size: var(--text-xs);
+		font-weight: var(--font-weight-regular);
+		line-height: var(--leading-normal);
+	}
+
+	caption,
+	figcaption {
+		font-family: var(--font-body);
+		font-size: var(--text-xs);
+		font-weight: var(--font-weight-medium);
+		line-height: var(--leading-normal);
+		letter-spacing: var(--tracking-wide);
+	}
+
+	/* --------------------------------------------------------------------------
+     LINKS - Estilos padrão para âncoras
+     Uso: <a href="#">Link</a>
+  -------------------------------------------------------------------------- */
+	a {
+		font-family: var(--font-body);
+		font-size: var(--text-base);
+		font-weight: var(--font-weight-regular);
+		line-height: var(--leading-relaxed);
+		letter-spacing: var(--tracking-normal);
+		color: var(--semantic-link-fg);
+		text-decoration: underline;
+
+		&:hover {
+			color: var(--semantic-link-fg-hover);
+			text-decoration: underline;
+		}
+	}
+}

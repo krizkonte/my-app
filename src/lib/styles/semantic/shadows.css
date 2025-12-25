@@ -1,0 +1,53 @@
+/*
+ * Shadow System
+ * 
+ * Uses light-dark() for adaptive shadow colors.
+ * Light mode: softer, tinted shadows
+ * Dark mode: deeper shadows + subtle rim light for separation
+ */
+
+@theme inline {
+	/* Key shadow (primary directional light) */
+	--shadow-key: light-dark(
+		color-mix(in oklch, var(--shadow-color) 15%, transparent),
+		color-mix(in oklch, var(--shadow-color) 70%, transparent)
+	);
+
+	/* Ambient shadow (soft diffuse fill) */
+	--shadow-ambient: light-dark(
+		color-mix(in oklch, var(--shadow-color) 8%, transparent),
+		color-mix(in oklch, var(--shadow-color) 50%, transparent)
+	);
+
+	/* Rim light - visible only in dark mode for element separation */
+	--shadow-rim: light-dark(transparent, color-mix(in oklch, white 8%, transparent));
+
+	/* Elevation scale */
+	--shadow-xs: 0 0 0 1px var(--shadow-rim), 0 1px 2px 0 var(--shadow-key);
+
+	--shadow-sm:
+		0 0 0 1px var(--shadow-rim), 0 2px 4px -1px var(--shadow-key),
+		0 1px 2px -1px var(--shadow-ambient);
+
+	--shadow-md:
+		0 0 0 1px var(--shadow-rim), 0 4px 8px -2px var(--shadow-key),
+		0 2px 4px -1px var(--shadow-ambient);
+
+	--shadow-lg:
+		0 0 0 1px var(--shadow-rim), 0 10px 20px -4px var(--shadow-key),
+		0 4px 8px -2px var(--shadow-ambient);
+
+	--shadow-xl:
+		0 0 0 1px var(--shadow-rim), 0 20px 30px -8px var(--shadow-key),
+		0 8px 16px -4px var(--shadow-ambient);
+
+	--shadow-2xl:
+		0 0 0 1px var(--shadow-rim), 0 30px 60px -12px var(--shadow-key),
+		0 16px 32px -8px var(--shadow-ambient);
+
+	/* Inner shadow */
+	--shadow-inner: inset 0 2px 4px 0 var(--shadow-key);
+
+	/* None */
+	--shadow-none: 0 0 #0000;
+}

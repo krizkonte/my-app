@@ -1,0 +1,478 @@
+# Design System Optimization - Implementation Plan v3
+
+## Goal
+Optimize "Intent & Surface" Design System with CSS Cascade Layers and improved type safety while preserving multi-tenancy capabilities.
+
+## Architecture Decision
+**NO CVA**: Current component pattern is optimal for the use case. Focus on CSS architecture and type safety improvements only.
+
+---
+
+## Phase 1: CSS Architecture with Cascade Layers
+
+**RISK: LOW | IMPACT: HIGH**
+
+### 1.1 Create New CSS Structure
+
+**[NEW]** `src/lib/styles/styleV2/`
+- Create new folder to keep v1 intact during migration
+- Allows A/B comparison and safe rollback
+
+**[NEW]** `src/lib/styles/styleV2/app.css`
+```css
+/* Define layer order - this is critical */
+@layer primitives, intents, surfaces, components, utilities;
+
+/* Import files in fallback order (for browsers without @layer support) */
+@import './primitives.css';
+@import './utilities-surface.css';
+```
+
+**[NEW]** `src/lib/styles/styleV2/primitives.css`
+```css
+@layer primitives {
+  :root {
+    /* Copy all content from original primitives.css */
+    /* Color tokens, spacing, typography, etc. */
+  }
+}
+```
+
+**[NEW]** `src/lib/styles/styleV2/utilities-surface.css`
+```css
+/* Split into two layers */
+
+@layer intents {
+  .intent-brand {
+    --intent-50: var(--brand-50);
+    --intent-100: var(--brand-100);
+    /* ... all intent scales */
+  }
+  
+  .intent-danger { /* ... */ }
+  .intent-success { /* ... */ }
+  .intent-warning { /* ... */ }
+  .intent-info { /* ... */ }
+}
+
+@layer surfaces {
+  @utility surface {
+    background-color: var(--surface-bg);
+    color: var(--surface-text);
+    border: var(--surface-border);
+    
+    /* All surface variables */
+    --surface-bg: light-dark(
+      var(--neutral-50),
+      color-mix(in oklch, var(--neutral-800), var(--neutral-900) 30%)
+    );
+    /* ... rest of definitions */
+    
+    /* Elevation modifiers */
+    &.elevation-high { /* ... */ }
+    &.elevation-low { /* ... */ }
+  }
+
+  @utility surface-accent { /* ... */ }
+  @utility surface-subtle { /* ... */ }
+  
+  @utility interactive { /* ... */ }
+  @utility interactive-ghost { /* ... */ }
+}
+```
+
+**CRITICAL**: With `@layer`, class order in HTML no longer matters. `intent-brand surface-accent` and `surface-accent intent-brand` are now equivalent.
+
+### 1.2 Browser Compatibility
+
+**Supported**: Chrome 99+, Firefox 97+, Safari 15.4+ (94% coverage)
+
+**Fallback**: Import order provides automatic fallback for older browsers. No additional code needed.
+
+---
+
+## Phase 2: Type Safety & Utilities
+
+**RISK: LOW | IMPACT: MEDIUM**
+
+### 2.1 Create Type Definitions
+
+**[NEW]** `src/lib/types/surface.ts`
+```typescript
+export type Intent = 'brand' | 'danger' | 'success' | 'warning' | 'info';
+export type Variant = 'accent' | 'subtle' | 'default';
+export type Elevation = 'high' | 'normal' | 'low';
+
+export interface SurfaceOptions {
+  variant?: Variant;
+  intent?: Intent;
+  elevation?: Elevation;
+  interactive?: boolean | 'ghost';
+}
+
+/**
+ * Generates design system class string
+ * @example getSurfaceClasses({ variant: 'accent', intent: 'brand' })
+ * // => "surface-accent intent-brand"
+ */
+export function getSurfaceClasses(options: SurfaceOptions): string {
+  const classes: string[] = [];
+  
+  const variant = options.variant ?? 'default';
+  if (variant === 'accent') classes.push('surface-accent');
+  else if (variant === 'subtle') classes.push('surface-subtle');
+  else classes.push('surface');
+  
+  if (options.intent) classes.push(`intent-${options.intent}`);
+  if (options.elevation && options.elevation !== 'normal') {
+    classes.push(`elevation-${options.elevation}`);
+  }
+  
+  if (options.interactive === true) classes.push('interactive');
+  else if (options.interactive === 'ghost') classes.push('interactive-ghost');
+  
+  return classes.join(' ');
+}
+```
+
+### 2.2 Runtime Validators (Optional)
+
+**[NEW]** `src/lib/utils/surface.ts`
+```typescript
+import type { Intent, Variant } from '$lib/types/surface';
+
+export function validateIntent(intent: string): intent is Intent {
+  return ['brand', 'danger', 'success', 'warning', 'info'].includes(intent);
+}
+
+export function validateVariant(variant: string): variant is Variant {
+  return ['accent', 'subtle', 'default'].includes(variant);
+}
+```
+
+**Use case**: Multi-tenancy where intents come from API/config files.
+
+---
+
+## Phase 3: Component Colocation & ButtonV2
+
+**RISK: LOW | IMPACT: MEDIUM**
+
+### 3.1 Create ButtonV2 for Comparison
+
+**[NEW]** `src/lib/components/ui/buttonV2/ButtonV2.svelte`
+
+**KEY CHANGES from v1:**
+1. Move `.base-button` classes inline (remove from global CSS)
+2. Add JSDoc documentation
+3. Use type imports from `surface.ts`
+
+```svelte
+<script lang="ts">
+  import { Button } from "bits-ui";
+  import { cn } from "$lib/utils";
+  import type { Snippet } from "svelte";
+  import type { Intent } from "$lib/types/surface";
+
+  /**
+   * ButtonV2 - Uses Design System V2 with Cascade Layers
+   * 
+   * Variants use semantic surface classes:
+   * - default: surface-accent + intent-brand
+   * - danger: surface-accent + intent-danger
+   * - ghost: intent-brand + interactive-ghost
+   */
+  
+  type ButtonProps = Button.RootProps & {
+    /** Visual style variant */
+    variant?: "default" | "danger" | "ghost";
+    /** Button size */
+    size?: "xs" | "sm" | "md" | "lg";
+    /** Makes button full width */
+    fullWidth?: boolean;
+    children?: Snippet;
+  };
+
+  let {
+    class: className,
+    variant = "default",
+    size = "md",
+    fullWidth = false,
+    ref = $bindable(null),
+    children,
+    ...restProps
+  }: ButtonProps = $props();
+
+  // MOVED FROM GLOBAL CSS - Now colocated
+  const baseClasses = "inline-flex items-center justify-center gap-0.5 whitespace-nowrap select-none rounded-[var(--button-corner)] transition-all";
+
+  // Semantic design system classes (unchanged)
+  const variantClasses = {
+    default: "surface-accent intent-brand interactive",
+    danger: "surface-accent intent-danger interactive",
+    ghost: "intent-brand interactive-ghost",
+  };
+
+  const sizeClasses = {
+    xs: "h-7 px-2 typography button-xs",
+    sm: "h-8 px-3 typography button-default",
+    md: "h-10 px-4 py-2 typography button-default",
+    lg: "h-12 px-8 typography button-lg",
+  };
+</script>
+
+<Button.Root
+  bind:ref
+  class={cn(
+    baseClasses,
+    variantClasses[variant],
+    sizeClasses[size],
+    fullWidth && "w-full",
+    className
+  )}
+  {...restProps}
+>
+  {@render children?.()}
+</Button.Root>
+```
+
+**BENEFITS:**
+- ✅ No global CSS pollution
+- ✅ Tree-shaking works (unused buttons don't include base classes)
+- ✅ All button-related code in one place
+- ✅ Maintains existing simplicity (no CVA needed)
+
+### 3.2 Remove Global Button Classes
+
+**[MODIFY]** `src/lib/styles/component.css`
+```css
+/* REMOVE .base-button from here */
+/* It's now colocated in ButtonV2.svelte */
+
+/* Keep only truly global component utilities */
+```
+
+---
+
+## Phase 4: Developer Tools
+
+**RISK: LOW | IMPACT: MEDIUM (DX improvement)**
+
+### 4.1 Surface Inspector Component
+
+**[NEW]** `src/lib/components/DevTools.svelte`
+
+**KEY FEATURES:**
+- Alt+Hover to inspect any element
+- Shows: intent, variant, elevation classes
+- Shows: computed CSS variables (--surface-bg, --intent-700)
+- Only loads in `import.meta.env.DEV`
+
+```svelte
+<script lang="ts">
+  import { onMount } from 'svelte';
+  
+  let inspected = $state<{
+    intent?: string;
+    variant?: string;
+    vars: Record<string, string>;
+  } | null>(null);
+
+  onMount(() => {
+    if (!import.meta.env.DEV) return;
+
+    const handleMouseOver = (e: MouseEvent) => {
+      if (!e.altKey) { inspected = null; return; }
+      
+      const el = e.target as HTMLElement;
+      const classes = Array.from(el.classList);
+      const computed = getComputedStyle(el);
+      
+      inspected = {
+        intent: classes.find(c => c.startsWith('intent-')),
+        variant: classes.find(c => c.startsWith('surface-')),
+        vars: {
+          '--surface-bg': computed.getPropertyValue('--surface-bg').trim(),
+          '--intent-700': computed.getPropertyValue('--intent-700').trim(),
+        }
+      };
+    };
+
+    document.addEventListener('mouseover', handleMouseOver);
+    return () => document.removeEventListener('mouseover', handleMouseOver);
+  });
+</script>
+
+{#if import.meta.env.DEV}
+  <div class="fixed bottom-4 right-4 z-[9999] pointer-events-none">
+    <div class="bg-black/95 text-green-400 font-mono text-xs p-4 rounded-lg">
+      <div class="mb-2">🔍 Surface Inspector (Alt+Hover)</div>
+      {#if inspected}
+        <div class="space-y-1 text-[10px]">
+          {#if inspected.intent}
+            <div>Intent: <span class="text-blue-300">{inspected.intent}</span></div>
+          {/if}
+          {#each Object.entries(inspected.vars) as [key, value]}
+            <div><span class="text-gray-400">{key}:</span> <span class="text-yellow-200">{value}</span></div>
+          {/each}
+        </div>
+      {/if}
+    </div>
+  </div>
+{/if}
+```
+
+**[MODIFY]** `src/routes/+layout.svelte`
+```svelte
+<script>
+  import DevTools from '$lib/components/DevTools.svelte';
+</script>
+
+<slot />
+
+{#if import.meta.env.DEV}
+  <DevTools />
+{/if}
+```
+
+---
+
+## Phase 5: Documentation
+
+**RISK: LOW | IMPACT: LOW**
+
+**[NEW]** `docs/SURFACE_SYSTEM.md`
+
+**MUST INCLUDE:**
+1. Hierarchy diagram: `primitive → intent → surface → component`
+2. How to debug: DevTools + Chrome DevTools workflow
+3. How to add new intent: Example walkthrough
+4. Common pitfalls: Class order (now solved with layers)
+
+**[NEW]** `docs/MIGRATION_V1_TO_V2.md`
+
+**MUST INCLUDE:**
+1. What changed: Layers, colocation, types
+2. Breaking changes: None (v1 and v2 coexist)
+3. Migration checklist per component
+4. Rollback procedure
+
+---
+
+## Verification Plan
+
+### Automated Checks
+```bash
+# TypeScript compilation
+npm run check
+
+# Build verification
+npm run build
+
+# Visual regression (if Playwright/Chromatic configured)
+npm run test:visual
+```
+
+### Manual Verification Checklist
+
+**Phase 1 (Layers):**
+- [ ] Inspect element → Computed tab → verify `@layer` in CSS rules
+- [ ] Change class order in HTML → verify no visual difference
+- [ ] Test in Chrome, Firefox, Safari
+
+**Phase 2 (Types):**
+- [ ] VSCode autocomplete works for Intent/Variant types
+- [ ] `npm run check` passes
+
+**Phase 3 (ButtonV2):**
+- [ ] ButtonV2 renders identically to Button v1
+- [ ] All variants (default, danger, ghost) work
+- [ ] All sizes (xs, sm, md, lg) work
+- [ ] Multi-tenancy test: Change `--brand-700` in primitives.css → verify all buttons update
+
+**Phase 4 (DevTools):**
+- [ ] Alt+Hover shows surface info
+- [ ] DevTools NOT in production bundle (`npm run build` → inspect bundle)
+
+---
+
+## Rollback Plan
+
+### Per Phase Rollback
+
+**Phase 1:** 
+```bash
+# Simply don't import styleV2, keep using original styles
+# No changes to components yet, zero risk
+```
+
+**Phase 2:**
+```bash
+# Delete type files, no impact on runtime
+rm -rf src/lib/types/surface.ts src/lib/utils/surface.ts
+```
+
+**Phase 3:**
+```bash
+# Keep using Button v1, ButtonV2 is additive
+# Or restore .base-button to component.css
+```
+
+**Phase 4:**
+```bash
+# Remove DevTools import from +layout.svelte
+```
+
+### Criteria for Rollback
+- Build fails for > 2 hours
+- Visual regression in > 3 components
+- Critical bug in production affecting > 10% users
+
+---
+
+## Success Metrics
+
+### Technical (Automated)
+- ✅ `npm run check` passes (0 TypeScript errors)
+- ✅ `npm run build` succeeds
+- ✅ Visual regression: 0% difference between Button v1 and ButtonV2
+- ✅ Bundle size: No increase > 2kb
+- ✅ Multi-tenancy: Change 5 CSS vars → all components update
+
+### Code Quality
+- ✅ Zero global CSS classes for components (only design system utilities)
+- ✅ 100% of new components use type imports
+- ✅ Class order in HTML does not affect rendering (layers working)
+
+---
+
+## Timeline Estimate
+
+| Phase | Estimated Time | Can Start After |
+|-------|----------------|-----------------|
+| Phase 1 | 1-2 days | Immediately |
+| Phase 2 | 1 day | Phase 1 complete |
+| Phase 3 | 2-3 days | Phase 2 complete |
+| Phase 4 | 1 day | Any time (parallel) |
+| Phase 5 | 1 day | Phase 3 complete |
+
+**Total:** ~1.5-2 weeks of focused work
+
+---
+
+## NOT Included (Future Considerations)
+
+- ❌ CVA adoption (current pattern is optimal)
+- ❌ CSS `if()` function (browser support not ready)
+- ❌ Complete rewrite of existing components (v1 remains functional)
+- ❌ Automated migration script (manual per-component is safer)
+
+---
+
+## Critical Reminders
+
+1. **Preserve Multi-tenancy**: Never use direct color classes (bg-blue-500). Always use semantic surfaces.
+2. **Layers Order Matters**: `@layer primitives, intents, surfaces, components, utilities;` is critical.
+3. **Test Multi-tenancy**: After each phase, change a CSS variable and verify propagation.
+4. **V1 Coexistence**: Both style systems work simultaneously during migration.
+5. **Incremental Migration**: Migrate components one-by-one, test thoroughly.

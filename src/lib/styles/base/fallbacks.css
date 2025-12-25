@@ -1,0 +1,24 @@
+/* Fallback para browsers que não suportam Relative Color Syntax */
+/* Importar ANTES de semantic.css */
+
+@supports not (color: oklch(from red l c h)) {
+	@layer semantic {
+		.surface-subtle {
+			/* Fallback usando color-mix */
+			--semantic-bg: color-mix(in srgb, var(--intent-base), transparent 85%);
+			/* Aproximação do content color */
+			--semantic-fg-fluent: var(--intent-base);
+		}
+
+		.surface-app {
+			/* Fallback simples */
+			background-color: var(--color-neutral);
+			color: white;
+		}
+
+		.surface-base {
+			background-color: white;
+			color: var(--color-neutral);
+		}
+	}
+}

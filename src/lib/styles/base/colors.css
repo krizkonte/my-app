@@ -1,0 +1,25 @@
+@theme inline {
+	--color-neutral: oklch(
+		var(--color-default-luminance) var(--color-neutral-chroma, 0.01) var(--color-neutral-hue)
+	);
+	--color-brand: oklch(
+		var(--color-default-luminance) var(--color-brand-chroma, var(--color-default-chroma))
+			var(--color-brand-hue)
+	);
+	--color-danger: oklch(
+		var(--color-default-luminance) var(--color-danger-chroma, var(--color-default-chroma))
+			var(--color-danger-hue)
+	);
+	--color-warning: oklch(
+		var(--color-default-luminance) var(--color-warning-chroma, var(--color-default-chroma))
+			var(--color-warning-hue)
+	);
+	--color-success: oklch(
+		var(--color-default-luminance) var(--color-success-chroma, var(--color-default-chroma))
+			var(--color-success-hue)
+	);
+	--color-info: oklch(
+		var(--color-default-luminance) var(--color-info-chroma, var(--color-default-chroma))
+			var(--color-info-hue)
+	);
+}

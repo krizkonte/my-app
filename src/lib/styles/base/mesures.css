@@ -1,0 +1,117 @@
+@theme inline {
+	/* Opacity scale */
+	--opacity-100: 1;
+	--opacity-95: 0.95;
+	--opacity-90: 0.9;
+	--opacity-80: 0.8;
+	--opacity-70: 0.7;
+	--opacity-60: 0.6;
+	--opacity-50: 0.5;
+	--opacity-40: 0.4;
+	--opacity-30: 0.3;
+	--opacity-20: 0.2;
+	--opacity-10: 0.1;
+
+	/* Border width */
+	--border-width-hairline: 0.5px;
+	--border-width-thin: 1px;
+	--border-width-base: 1.5px;
+	--border-width-thick: 2px;
+	--border-width-heavy: 3px;
+	--border-width-bold: 4px;
+	--border-width-extra: 6px;
+	--border-width-massive: 8px;
+
+	/* Corner radius (Ancorado no radius-base) */
+	--radius-xs: calc(var(--radius-base) * 0.5); /* 2px */
+	--radius-sm: var(--radius-base); /* 4px */
+	--radius-md: calc(var(--radius-base) * 1.5); /* 6px */
+	--radius-lg: calc(var(--radius-base) * 2); /* 8px */
+	--radius-xl: calc(var(--radius-base) * 3); /* 12px */
+	--radius-2xl: calc(var(--radius-base) * 4); /* 16px */
+	--radius-3xl: calc(var(--radius-base) * 6); /* 24px */
+	--radius-4xl: calc(var(--radius-base) * 8); /* 32px */
+	--radius-5xl: calc(var(--radius-base) * 12); /* 48px */
+	--radius-6xl: calc(var(--radius-base) * 16); /* 64px */
+	--radius-full: 9999px;
+
+	/* Escala de spacing */
+	--spacing-0: 0;
+	--spacing-px: 1px;
+	--spacing-0_5: calc(var(--spacing-base) * 0.5); /* 2px */
+	--spacing-1: var(--spacing-base); /* 4px */
+	--spacing-1_5: calc(var(--spacing-base) * 1.5); /* 6px */
+	--spacing-2: calc(var(--spacing-base) * 2); /* 8px */
+	--spacing-2_5: calc(var(--spacing-base) * 2.5); /* 10px */
+	--spacing-3: calc(var(--spacing-base) * 3); /* 12px */
+	--spacing-3_5: calc(var(--spacing-base) * 3.5); /* 14px */
+	--spacing-4: calc(var(--spacing-base) * 4); /* 16px */
+	--spacing-5: calc(var(--spacing-base) * 5); /* 20px */
+	--spacing-6: calc(var(--spacing-base) * 6); /* 24px */
+	--spacing-7: calc(var(--spacing-base) * 7); /* 28px */
+	--spacing-8: calc(var(--spacing-base) * 8); /* 32px */
+	--spacing-9: calc(var(--spacing-base) * 9); /* 36px */
+	--spacing-10: calc(var(--spacing-base) * 10); /* 40px */
+	--spacing-11: calc(var(--spacing-base) * 11); /* 44px */
+	--spacing-12: calc(var(--spacing-base) * 12); /* 48px */
+	--spacing-14: calc(var(--spacing-base) * 14); /* 56px */
+	--spacing-16: calc(var(--spacing-base) * 16); /* 64px */
+	--spacing-20: calc(var(--spacing-base) * 20); /* 80px */
+	--spacing-24: calc(var(--spacing-base) * 24); /* 96px */
+	--spacing-28: calc(var(--spacing-base) * 28); /* 112px */
+	--spacing-32: calc(var(--spacing-base) * 32); /* 128px */
+	--spacing-36: calc(var(--spacing-base) * 36); /* 144px */
+	--spacing-40: calc(var(--spacing-base) * 40); /* 160px */
+	--spacing-44: calc(var(--spacing-base) * 44); /* 176px */
+	--spacing-48: calc(var(--spacing-base) * 48); /* 192px */
+	--spacing-52: calc(var(--spacing-base) * 52); /* 208px */
+	--spacing-56: calc(var(--spacing-base) * 56); /* 224px */
+	--spacing-60: calc(var(--spacing-base) * 60); /* 240px */
+	--spacing-64: calc(var(--spacing-base) * 64); /* 256px */
+	--spacing-72: calc(var(--spacing-base) * 72); /* 288px */
+	--spacing-80: calc(var(--spacing-base) * 80); /* 320px */
+	--spacing-96: calc(var(--spacing-base) * 96); /* 384px */
+
+	/* Text sizes (fluid scale) */
+	--text-xxs: calc(var(--text-base-size) * 0.6875); /* 11px - Caption Tiny */
+	--text-xs: calc(var(--text-base-size) * 0.75); /* 12px - Caption Small */
+	--text-sm: calc(var(--text-base-size) * 0.875); /* 14px - Body Small */
+	--text-base: var(--text-base-size); /* 16px - Body Base */
+	--text-lg: calc(var(--text-base-size) * 1.125); /* 18px - Body Large */
+	--text-xl: calc(var(--text-base-size) * 1.375); /* 22px - Title Medium */
+	--text-2xl: calc(var(--text-base-size) * 1.75); /* 28px - Title Large */
+	--text-3xl: calc(var(--text-base-size) * 2.125); /* 34px - Display Small */
+	--text-4xl: calc(var(--text-base-size) * 3); /* 48px - Display Medium */
+	--text-5xl: calc(var(--text-base-size) * 3.75); /* 60px - Display Large */
+	--text-6xl: calc(var(--text-base-size) * 4.5); /* 72px - Display XL */
+	--text-7xl: calc(var(--text-base-size) * 6); /* 96px - Display 2XL */
+
+	/* Font Weights */
+	--font-weight-light: 300;
+	--font-weight-regular: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+	--font-weight-extrabold: 800;
+
+	/* Line Height (Leading) */
+	--leading-none: 1;
+	--leading-tight: 1.25;
+	--leading-snug: 1.375;
+	--leading-normal: 1.5;
+	--leading-relaxed: 1.625;
+	--leading-loose: 2;
+
+	/* Letter Spacing (Tracking) */
+	--tracking-tighter: -0.05em;
+	--tracking-tight: -0.025em;
+	--tracking-normal: 0em;
+	--tracking-wide: 0.025em;
+	--tracking-wider: 0.05em;
+	--tracking-widest: 0.1em;
+
+	/* Font width */
+	--font-width-condensed: 75;
+	--font-width-normal: 100;
+	--font-width-expanded: 125;
+}

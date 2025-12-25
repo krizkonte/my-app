@@ -1,0 +1,183 @@
+@layer interactivity {
+	/* ============================================
+	   Design Tokens - Single Source of Truth
+	   ============================================ */
+
+	:root {
+		/* Scale tokens - escala universal reutilizável */
+		--scale-0: 0;
+		--scale-25: 0.25;
+		--scale-50: 0.5;
+		--scale-75: 0.75;
+		--scale-90: 0.9;
+		--scale-95: 0.95;
+		--scale-100: 1;
+		--scale-105: 1.05;
+		--scale-110: 1.1;
+		--scale-125: 1.25;
+		--scale-150: 1.5;
+
+		/* Duration tokens - padrões Tailwind */
+		--duration-0: 0ms;
+		--duration-50: 50ms;
+		--duration-75: 75ms;
+		--duration-100: 100ms;
+		--duration-150: 150ms;
+		--duration-200: 200ms;
+		--duration-300: 300ms;
+		--duration-500: 500ms;
+		--duration-700: 700ms;
+		--duration-1000: 1000ms;
+	}
+
+	/* ============================================
+	   Base Interactive Component
+	   Comportamento "default" por padrão - direto e eficiente
+	   ============================================ */
+
+	.interactive {
+		/* Parâmetros padrão (default) - transições por estado */
+		--interactive-scale-hover: var(--scale-100);
+		--interactive-scale-active: var(--scale-100);
+		--interactive-scale-active-mobile: var(--scale-100);
+		--interactive-duration-hover: var(--duration-25);
+		--interactive-duration-active: var(--duration-25);
+		--interactive-duration-rest: var(--duration-25);
+
+		/* Base styles */
+		cursor: pointer;
+		user-select: none;
+		will-change: transform, background-color;
+		transition:
+			background-color var(--interactive-duration-rest) linear,
+			transform var(--interactive-duration-rest) linear;
+
+		/* Desktop Interaction (hover-capable devices) */
+		@media (hover: hover) {
+			&:hover:not(:disabled):not([disabled]):not([aria-disabled='true']) {
+				transition: transform var(--interactive-duration-hover) ease-in;
+				background-color: var(--semantic-bg-hover);
+				transform: scale(var(--interactive-scale-hover));
+			}
+
+			/* Active state - ignora se um filho interativo está ativo */
+			&:active:not(:disabled):not([disabled]):not([aria-disabled='true']):not(
+					:has(button:active, a:active, input:active, [role='button']:active, .interactive:active)
+				) {
+				transition: transform var(--interactive-duration-active) ease-out;
+				background-color: var(--semantic-bg-active);
+				transform: scale(var(--interactive-scale-active));
+			}
+		}
+
+		/* Mobile Interaction (touch devices) */
+		@media (hover: none) {
+			&:active:not(:disabled):not([disabled]):not([aria-disabled='true']):not(
+					:has(button:active, a:active, input:active, [role='button']:active, .interactive:active)
+				) {
+				background-color: var(--semantic-bg-active);
+				transform: scale(var(--interactive-scale-active-mobile));
+			}
+		}
+
+		/* Disabled State */
+		&:disabled,
+		&[disabled],
+		&[aria-disabled='true'] {
+			opacity: 0.5;
+			cursor: not-allowed;
+			pointer-events: none;
+			transform: none !important; /* Ensure disabled elements don't scale */
+		}
+
+		/* Focus visible para acessibilidade */
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+	}
+
+	/* ============================================
+	   Modificadores Semânticos
+	   Apenas sobrescrevem as variáveis necessárias
+	   ============================================ */
+
+	/* Bouncy: Para botões - feedback "vivo" com scale */
+	.interaction-bouncy {
+		--interactive-scale-hover: var(--scale-105);
+		--interactive-scale-active: var(--scale-95);
+		--interactive-scale-active-mobile: var(--scale-95);
+		--interactive-duration-hover: var(--duration-150);
+		--interactive-duration-active: var(--duration-100);
+		--interactive-duration-rest: var(--duration-100);
+	}
+
+	/* Soft: Para inputs e selectors - transições suaves */
+	.interaction-soft {
+		--interactive-scale-hover: var(--scale-100);
+		--interactive-scale-active: var(--scale-100);
+		--interactive-scale-active-mobile: var(--scale-100);
+		--interactive-duration-hover: var(--duration-200);
+		--interactive-duration-active: var(--duration-150);
+		--interactive-duration-rest: var(--duration-150);
+	}
+
+	/* ============================================
+	   Utilitários Complementares
+	   ============================================ */
+
+	/* Remove hover em touch devices para evitar sticky hover */
+	@media (hover: none) {
+		.interactive:hover {
+			background-color: inherit;
+		}
+	}
+
+	/* Loading state */
+	.interactive[aria-busy='true'] {
+		cursor: wait;
+		pointer-events: none;
+		opacity: 0.7;
+	}
+
+	/* ============================================
+	   Custom Scrollbar
+	   ============================================ */
+
+	.custom-scrollbar {
+		scrollbar-width: thin;
+		scrollbar-color: var(--semantic-bg-active) transparent;
+
+		&::-webkit-scrollbar {
+			width: 6px;
+			height: 6px;
+		}
+
+		&::-webkit-scrollbar-track {
+			background: transparent;
+		}
+
+		&::-webkit-scrollbar-thumb {
+			background-color: var(--semantic-bg-active);
+			border-radius: 10px;
+			border: 2px solid transparent;
+		}
+
+		&::-webkit-scrollbar-thumb:hover {
+			background-color: var(--semantic-bg-hover);
+		}
+	}
+}
+
+/* ============================================
+   Exemplo de Uso:
+   
+   Itens de lista (default - rápido):
+   <li class="interactive">Item</li>
+   
+   Botões (bouncy - com scale):
+   <button class="interactive interactive-bouncy">Click me</button>
+   
+   Inputs e selectors (soft - suave):
+   <input class="interactive interactive-soft" />
+   ============================================ */

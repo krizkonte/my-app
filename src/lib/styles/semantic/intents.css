@@ -1,0 +1,93 @@
+@property --intent-hue-shift {
+	syntax: '<angle> | <number>';
+	initial-value: 0;
+	inherits: true;
+}
+
+@property --intent-chroma-fg {
+	syntax: '<number>';
+	initial-value: 0;
+	inherits: true;
+}
+
+@property --intent-chroma-bg {
+	syntax: '<number>';
+	initial-value: 0;
+	inherits: true;
+}
+
+@layer intents {
+	/* Neutral intent */
+	.intent-neutral,
+	[data-intent='neutral'] {
+		--intent-base: var(--color-neutral);
+		--intent-chroma-fg: calc(0.5 * var(--intent-modifier-chroma-fg-neutral));
+		--intent-chroma-bg: calc(1 * var(--intent-modifier-chroma-bg-neutral));
+		--intent-hue-shift: var(--color-shift-neutral, var(--intent-base-hue-shift));
+	}
+
+	/* Brand intent */
+	.intent-brand,
+	[data-intent='brand'] {
+		--intent-base: var(--color-brand);
+		--intent-chroma-fg: calc(
+			0.5 * var(--intent-modifier-chroma-fg-brand, var(--intent-modifier-chroma-fg))
+		);
+		--intent-chroma-bg: calc(
+			1 * var(--intent-modifier-chroma-bg-brand, var(--intent-modifier-chroma-fg))
+		);
+		--intent-hue-shift: var(--color-shift-brand, var(--intent-base-hue-shift));
+	}
+
+	/* Danger */
+	.intent-danger,
+	[data-intent='danger'] {
+		--intent-base: var(--color-danger);
+		--intent-chroma-fg: calc(
+			0.5 * var(--intent-modifier-chroma-fg-danger, var(--intent-modifier-chroma-fg))
+		);
+		--intent-chroma-bg: calc(
+			1 * var(--intent-modifier-chroma-bg-danger, var(--intent-modifier-chroma-fg))
+		);
+		--intent-hue-shift: var(--color-shift-danger, var(--intent-base-hue-shift));
+	}
+
+	/* Warning */
+	.intent-warning,
+	[data-intent='warning'] {
+		--intent-base: var(--color-warning);
+		--intent-chroma-fg: calc(
+			0.5 * var(--intent-modifier-chroma-fg-warning, var(--intent-modifier-chroma-fg))
+		);
+		--intent-chroma-bg: calc(
+			1 * var(--intent-modifier-chroma-bg-warning, var(--intent-modifier-chroma-fg))
+		);
+		--intent-hue-shift: var(--color-shift-warning, var(--intent-base-hue-shift));
+	}
+
+	/* Success */
+	.intent-success,
+	[data-intent='success'] {
+		--intent-base: var(--color-success);
+		--intent-chroma-fg: calc(
+			0.5 * var(--intent-modifier-chroma-fg-success, var(--intent-modifier-chroma-fg))
+		);
+		--intent-chroma-bg: calc(
+			1 * var(--intent-modifier-chroma-bg-success, var(--intent-modifier-chroma-fg))
+		);
+		--intent-hue-shift: var(--color-shift-success, var(--intent-base-hue-shift));
+	}
+
+	/* Info */
+	.intent-info,
+	[data-intent='info'] {
+		--intent-base: var(--color-info);
+		--intent-chroma-fg: calc(
+			0.5 * var(--intent-modifier-chroma-fg-info, var(--intent-modifier-chroma-fg))
+		);
+		--intent-chroma-bg: calc(
+			1 * var(--intent-modifier-chroma-bg-info, var(--intent-modifier-chroma-fg))
+		);
+		--intent-hue-shift: var(--color-shift-info, var(--intent-base-hue-shift));
+	}
+}

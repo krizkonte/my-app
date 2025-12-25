@@ -1,0 +1,203 @@
+/* ==========================================================================
+   COMPOSIÇÕES TIPOGRÁFICAS
+   
+   Classes que combinam múltiplas propriedades tipográficas.
+   Para ajustes individuais (só size, só weight), use Tailwind diretamente.
+   ========================================================================== */
+
+@layer utilities {
+	/* --------------------------------------------------------------------------
+     DISPLAY - Tipografia para marketing e hero sections
+     Uso: Headlines grandes para landing pages, banners, hero sections
+     Exemplo: <h1 class="display-xl">Headline de Impacto</h1>
+  -------------------------------------------------------------------------- */
+	/* --------------------------------------------------------------------------
+     DISPLAY & HEADING - Heading Font Family
+  -------------------------------------------------------------------------- */
+	.display-2xl,
+	.display-xl,
+	.display-lg,
+	.display-md,
+	.heading-2xl,
+	.heading-xl,
+	.heading-lg,
+	.heading-md,
+	.heading-sm,
+	.heading-xs {
+		font-family: var(--font-heading);
+	}
+
+	.display-2xl {
+		font-size: var(--text-7xl);
+		font-weight: var(--font-weight-bold);
+		line-height: var(--leading-tight);
+		letter-spacing: var(--tracking-tighter);
+	}
+
+	.display-xl {
+		font-size: var(--text-6xl);
+		font-weight: var(--font-weight-bold);
+		line-height: var(--leading-tight);
+		letter-spacing: var(--tracking-tight);
+	}
+
+	.display-lg {
+		font-size: var(--text-5xl);
+		font-weight: var(--font-weight-bold);
+		line-height: var(--leading-tight);
+		letter-spacing: var(--tracking-tight);
+	}
+
+	.display-md {
+		font-size: var(--text-4xl);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--leading-tight);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	/* --------------------------------------------------------------------------
+     HEADING - Estilos visuais completos de headings
+     Uso: Quando precisar do visual de heading em elementos não-semânticos
+     Exemplo: <div class="heading-xl">Visual de H1</div>
+  -------------------------------------------------------------------------- */
+	.heading-2xl {
+		font-size: var(--text-3xl);
+		font-weight: var(--font-weight-medium);
+		line-height: var(--leading-tight);
+		letter-spacing: var(--tracking-tight);
+	}
+
+	.heading-xl {
+		font-size: var(--text-2xl);
+		font-weight: var(--font-weight-medium);
+		line-height: var(--leading-tight);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	.heading-lg {
+		font-size: var(--text-xl);
+		font-weight: var(--font-weight-medium);
+		line-height: var(--leading-tight);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	.heading-md {
+		font-size: var(--text-lg);
+		font-weight: var(--font-weight-medium);
+		line-height: var(--leading-snug);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	.heading-sm {
+		font-size: var(--text-base);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--leading-normal);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	.heading-xs {
+		font-size: var(--text-sm);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--leading-normal);
+		letter-spacing: var(--tracking-wide);
+		text-transform: uppercase;
+	}
+
+	/* --------------------------------------------------------------------------
+     BODY - Composições para corpo de texto
+     Uso: Para aplicar estilo completo de corpo em qualquer elemento
+     Exemplo: <span class="body-lg">Texto grande</span>
+  -------------------------------------------------------------------------- */
+	/* --------------------------------------------------------------------------
+     BODY, CAPTION & BUTTON - Body Font Family
+  -------------------------------------------------------------------------- */
+	.body-lg,
+	.body-md,
+	.body-sm,
+	.caption-md,
+	.caption-sm,
+	.button-text-sm,
+	.button-text-md,
+	.button-text-lg {
+		font-family: var(--font-body);
+	}
+
+	.body-lg {
+		font-size: var(--text-lg);
+		font-weight: var(--font-weight-regular);
+		line-height: var(--leading-relaxed);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	.body-md {
+		font-size: var(--text-base);
+		font-weight: var(--font-weight-regular);
+		line-height: var(--leading-relaxed);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	.body-sm {
+		font-size: var(--text-sm);
+		font-weight: var(--font-weight-regular);
+		line-height: var(--leading-normal);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	/* --------------------------------------------------------------------------
+     CAPTION - Legendas e textos auxiliares
+     Uso: Para labels, legendas, metadados
+     Exemplo: <span class="caption-md">Metadado</span>
+  -------------------------------------------------------------------------- */
+	.caption-md {
+		font-size: var(--text-xs);
+		font-weight: var(--font-weight-medium);
+		line-height: var(--leading-normal);
+		letter-spacing: var(--tracking-wide);
+	}
+
+	.caption-sm {
+		font-size: var(--text-xxs);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--leading-normal);
+		letter-spacing: var(--tracking-wide);
+	}
+
+	/* --------------------------------------------------------------------------
+     TEXT-BUTTON - Tipografia para botões e CTAs
+     Uso: Para estilizar texto de botões ou elementos interativos
+     Exemplo: <button class="text-button-md">Ação</button>
+  -------------------------------------------------------------------------- */
+	.button-text-sm {
+		font-size: var(--text-xs);
+		font-weight: var(--button-font-weight);
+		line-height: var(--leading-none);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	.button-text-md {
+		font-size: var(--text-sm);
+		font-weight: var(--button-font-weight);
+		line-height: var(--leading-none);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	.button-text-lg {
+		font-size: var(--text-base);
+		font-weight: var(--button-font-weight);
+		line-height: var(--leading-none);
+		letter-spacing: var(--tracking-normal);
+	}
+
+	/* --------------------------------------------------------------------------
+     TEXT-TRIM - Classe utilitária para composições tipográficas justas
+     Uso: Adicione a qualquer texto para remover espaço extra em browsers modernos
+     Exemplo: <h1 class="display-xl text-trim">Título Apertado</h1>
+     
+     Suporte: Chrome 133+, Safari 18.2+, Edge 133+, Opera 118+
+     Fallback: Graceful degradation - sem efeito em browsers antigos
+   -------------------------------------------------------------------------- */
+	.text-trim {
+		text-box-trim: trim-both;
+		text-box-edge: cap descent;
+	}
+}

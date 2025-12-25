@@ -1,0 +1,102 @@
+[data-theme='Simples'] {
+	/* Famílias de fontes */
+	--font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+	--font-body: 'Inter', system-ui, -apple-system, sans-serif;
+	--font-mono: 'SF Mono', Consolas, monospace;
+
+	--button-corner: var(--radius-sm);
+	--button-font-weight: var(--font-weight-medium);
+
+	--primitive-modifier-chroma-bg-neutral: 0.2;
+
+	/* 6 Base Colors (V3 System) */
+	--color-neutral: oklch(94.524% 0.02425 306.817);
+	--color-brand: oklch(44.764% 0.29204 264.971);
+	--color-danger: oklch(60.22% 0.23929 20.149);
+	--color-warning: oklch(83.277% 0.15594 78.186);
+	--color-success: oklch(74.383% 0.23265 144.493);
+	--color-info: oklch(72.755% 0.13097 235.155);
+
+	--button-font-weight: var(--font-weight-semibold);
+}
+
+[data-theme='Elegante'] {
+	/* Famílias de fontes */
+	--font-heading: 'Alegreya', serif;
+	--font-body: 'Open Sans', serif;
+	--font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+	--corner-shape: superellipse(1.4);
+	--input-corner-md: var(--radius-lg);
+
+	--button-corner: var(--radius-lg);
+	--button-font-weight: var(--font-weight-semibold);
+
+	/* 6 Base Colors */
+
+	--color-neutral-hue: 300;
+	--color-brand-hue: 280;
+	--color-danger-hue: 0;
+	--color-warning-hue: 20;
+	--color-success-hue: 150;
+	--color-info-hue: 250;
+
+	--color-default-chroma: 0.2;
+	--color-neutral-chroma: 0.11;
+
+	--primitive-modifier-chroma-bg-neutral: 0.9;
+	--primitive-modifier-chroma-bg: 0.9;
+
+	.heading-md {
+		font-weight: var(--font-weight-bold);
+	}
+
+	.heading-lg {
+		font-weight: var(--font-weight-bold);
+	}
+
+	.heading-xl {
+		font-weight: var(--font-weight-bold);
+	}
+
+	.heading-2xl {
+		font-weight: var(--font-weight-bold);
+	}
+}
+
+[data-theme='Casual'] {
+	/* Famílias de fontes */
+	--font-heading: 'Sour Gummy', sans-serif;
+	--font-body: 'Vend Sans', sans-serif;
+	--font-mono: 'SF Mono', monospace;
+
+	--corner-shape: superellipse(1.9);
+
+	/* Espaçamento generoso */
+
+	--box-corner-lg: var(--radius-4xl);
+	--box-corner-md: var(--radius-2xl);
+	--box-corner-sm: var(--radius-xl);
+
+	--button-corner: var(--radius-4xl);
+	--input-corner-md: var(--radius-3xl);
+	--input-corner-sm: var(--radius-xl);
+
+	--button-font-weight: var(--font-weight-semibold);
+
+	/* 6 Base Colors */
+	--color-neutral-hue: 52;
+	--color-brand-hue: 150;
+	--color-danger-hue: 24;
+	--color-warning-hue: 51;
+	--color-success-hue: 143;
+	--color-info-hue: 250;
+
+	--color-neutral-chroma: 0.08;
+	--color-default-chroma: 0.2;
+
+	--surface-modifier-chroma-accent: 0.9;
+	--surface-modifier-chroma-subtle: 0.4;
+
+	--primitive-base-hue-shift: 10;
+}

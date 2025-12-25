@@ -1,0 +1,107 @@
+@layer component {
+	/* Password Reset */
+	input[type='password']::-webkit-input-password-toggle-button {
+		display: none;
+	}
+	input[type='password']::-ms-reveal {
+		display: none;
+	}
+	input[type='password']::-webkit-credentials-auto-fill-button,
+	input[type='password']::-webkit-input-decoration,
+	input[type='password']::-webkit-input-clear-button {
+		display: none;
+	}
+}
+
+/* ============================================
+ * BOX SHAPE SYSTEM
+ * Utilities for corner radius and smoothing
+ * ============================================ */
+
+@utility shape-box-lg {
+	--shape-padding: var(--shape-box-padding-lg);
+	border-radius: var(--shape-box-corner-lg);
+	corner-shape: var(--shape-box-corner-shape);
+	corner-smoothing: var(--corner-smoothing, 0);
+}
+
+@utility shape-box-md {
+	--shape-padding: var(--shape-box-padding-md);
+	border-radius: var(--shape-box-corner-md);
+	corner-shape: var(--shape-box-corner-shape);
+	corner-smoothing: var(--corner-smoothing, 0);
+}
+
+@utility shape-box-sm {
+	--shape-padding: var(--shape-box-padding-sm);
+	border-radius: var(--shape-box-corner-sm);
+	corner-shape: var(--shape-box-corner-shape);
+	corner-smoothing: var(--corner-smoothing, 0);
+}
+
+/* ============================================
+ * BOX PADDING SYSTEM
+ * Consumes variable from box-shape parent
+ * ============================================ */
+
+@utility p-shape-box {
+	padding: var(--shape-padding, var(--shape-box-padding-md));
+}
+
+@utility p-shape-menu {
+	padding: var(--shape-padding, var(--shape-menu-padding));
+}
+
+@utility p-shape-menu-item {
+	padding: var(--shape-padding, var(--shape-menu-item-padding));
+}
+
+/* ============================================
+ * COMPONENT-SPECIFIC SHAPES
+ * ============================================ */
+
+@utility shape-button-sm {
+	border-radius: var(--shape-button-corner-sm);
+	corner-shape: var(--shape-button-corner-shape);
+	corner-smoothing: var(--corner-smoothing, 0);
+}
+
+@utility shape-button-md {
+	border-radius: var(--shape-button-corner-md);
+	corner-shape: var(--shape-button-corner-shape);
+	corner-smoothing: var(--corner-smoothing, 0);
+}
+
+@utility shape-button-lg {
+	border-radius: var(--shape-button-corner-lg);
+	corner-shape: var(--shape-button-corner-shape);
+	corner-smoothing: var(--corner-smoothing, 0);
+}
+
+@utility shape-input-sm {
+	border-radius: var(--shape-input-corner-sm);
+	corner-shape: var(--shape-input-corner-shape);
+	corner-smoothing: var(--corner-smoothing, 0);
+	padding-inline: var(--spacing-2);
+}
+
+@utility shape-input-md {
+	border-radius: var(--shape-input-corner-md);
+	corner-shape: var(--shape-input-corner-shape);
+	corner-smoothing: var(--corner-smoothing, 0);
+	padding-inline: var(--spacing-3);
+}
+
+@utility shape-menu {
+	--shape-padding: var(--shape-menu-padding);
+	border-radius: var(--shape-menu-corner);
+	corner-shape: var(--shape-menu-corner-shape);
+	corner-smoothing: var(--corner-smoothing, 0);
+}
+
+@utility shape-menu-item {
+	--shape-padding: var(--shape-menu-item-padding);
+	border-radius: var(--shape-menu-item-corner);
+	corner-shape: var(--shape-menu-item-corner-shape);
+	corner-smoothing: var(--corner-smoothing, 0);
+}
